@@ -1,0 +1,52 @@
+:root { --ink:#243542; --muted:#667786; --line:#dbe3e9; --accent:#296589; --soft:#f3f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--soft); color:var(--ink); font:15px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; border:1px solid var(--line); border-radius:5px; padding:7px 12px; background:white; color:var(--ink); }
+button:disabled { cursor:default; opacity:.4; }
+button:hover:not(:disabled) { border-color:var(--accent); }
+button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+button.danger { color:#a33d3d; }
+:focus-visible { outline:3px solid #71b8df; outline-offset:2px; }
+h1,h2,p { margin:0; }
+h1 { font-size:22px; }
+h2 { font-size:21px; line-height:1.5; }
+[hidden] { display:none!important; }
+.editor-header { padding:22px 32px; background:white; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:24px; align-items:center; }
+.editor-header p { font-size:13px; color:var(--muted); }
+.actions { display:flex; gap:8px; flex-wrap:wrap; }
+.notice { background:#fff; padding:14px 32px; font-size:13px; color:#526774; border-bottom:1px solid var(--line); }
+#save-status { margin-left:16px; color:var(--accent); }
+code { font-family:ui-monospace,monospace; color:var(--ink); }
+.draft-banner { padding:12px 32px; background:#fff8df; font-size:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.editor-layout { display:grid; grid-template-columns:300px 1fr; max-width:1450px; margin:auto; min-height:80vh; }
+.sidebar { padding:26px 20px; border-right:1px solid var(--line); }
+.sidebar > label { display:block; font-weight:600; margin-bottom:8px; }
+input,textarea,select { width:100%; border:1px solid #cbd7df; border-radius:5px; background:#fff; padding:8px 10px; color:var(--ink); }
+textarea { min-height:100px; resize:vertical; line-height:1.75; }
+.record-tools { display:flex; gap:7px; margin:16px 0 12px; }
+.record-tools input { min-width:0; font-size:13px; }
+.record-tools button { white-space:nowrap; font-size:13px; }
+.record-list { display:grid; gap:6px; max-height:60vh; overflow:auto; }
+.record-list button { text-align:left; font-size:13px; padding:10px 12px; display:block; width:100%; }
+.record-list button.active { border-color:var(--accent); background:#e9f2f7; }
+.record-list button small { display:block; color:var(--muted); font-size:12px; }
+.small { font-size:12px; color:var(--muted); margin-top:22px; }
+.form-panel { background:white; padding:30px 38px 60px; }
+.form-heading { display:flex; justify-content:space-between; align-items:start; gap:20px; padding-bottom:23px; border-bottom:1px solid var(--line); margin-bottom:25px; }
+.section-label { font-size:12px; color:var(--muted); margin-bottom:4px; }
+.form-heading .actions button { font-size:13px; padding:5px 11px; }
+.field { display:block; margin-bottom:23px; }
+.field-label { display:block; font-size:14px; font-weight:600; margin-bottom:7px; }
+.field-help { display:block; margin-top:5px; font-size:12px; color:var(--muted); }
+.image-preview { max-width:180px; max-height:200px; object-fit:contain; display:block; margin:8px 0; border:1px solid var(--line); }
+.image-upload { font-size:13px; margin-top:7px; padding:5px; }
+input[type='color'] { width:80px; height:43px; padding:4px; }
+.warnings { padding-top:20px; border-top:1px solid var(--line); color:#8c642d; font-size:13px; }
+.warnings ul { margin:10px 0 0; padding-left:20px; }
+#preview-dialog { width:min(1300px,96vw); height:92vh; border:0; border-radius:7px; padding:0; }
+#preview-dialog::backdrop { background:#142431b5; }
+.preview-toolbar { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; border-bottom:1px solid var(--line); font-size:14px; }
+#preview-frame { width:100%; height:calc(100% - 65px); border:0; }
+@media(max-width:900px) { .editor-header { flex-direction:column; align-items:start; padding:20px; }.notice { padding:14px 20px; }.editor-layout { grid-template-columns:230px 1fr; }.form-panel { padding:25px 22px; }.form-heading { display:block; }.form-heading .actions { margin-top:15px; } }
+@media(max-width:600px) { .editor-layout { display:block; }.sidebar { padding:20px; border-right:0; }.record-list { max-height:180px; }.sidebar .small { display:none; }.form-panel { padding:22px 20px; }.actions { gap:6px; }.actions button { font-size:12px; } }
