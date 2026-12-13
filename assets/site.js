@@ -236,12 +236,61 @@
     }).join('')}`;
   }
 
+  let updatesCleanup = () => {};
+  function renderLatestUpdates() {
+    updatesCleanup();
+    if (page !== 'home') return;
+    const records = (data.updates || []).filter(r => typeof r.text === 'string' && r.text.trim())
+      .map((record, index) => ({record, index}))
+      .sort((a,b) => String(b.record.date || '').localeCompare(String(a.record.date || '')) || a.index - b.index)
+      .slice(0,3).map(item => item.record);
+    if (!records.length) return;
+    const dateLabel = value => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return escape(value || '');
+      const parsed = new Date(value + 'T12:00:00');
+      return Number.isNaN(parsed.getTime()) ? escape(value) : parsed.toLocaleDateString('en-US', {year:'numeric',month:'short',day:'numeric'});
+    };
+    const host = document.createElement('aside');
+    host.className = 'floating-updates'; host.setAttribute('aria-label','Latest updates');
+    host.innerHTML = `<section class="updates-panel" id="updates-panel" aria-labelledby="updates-title" hidden><div class="updates-panel-heading"><h2 id="updates-title">Latest updates</h2><button class="updates-close" aria-label="Close latest updates">Close</button></div><div class="updates-list">${records.map(r => `<article class="update-entry">${r.date ? `<time>${dateLabel(r.date)}</time>` : ''}<p>${escape(r.text)}</p>${link(r.url,r.linkLabel || 'Read more','update-link')}</article>`).join('')}</div></section><div class="updates-teaser" aria-hidden="true" hidden>${escape(records[0].text)}</div><button class="updates-trigger" aria-expanded="false" aria-controls="updates-panel"><span>Latest updates</span><span class="update-count">${records.length}</span></button>`;
+    document.body.append(host);
+    const button = host.querySelector('.updates-trigger'), panel = host.querySelector('.updates-panel');
+    const teaser = host.querySelector('.updates-teaser');
+    const hover = matchMedia('(hover:hover) and (pointer:fine)');
+    const motion = matchMedia('(prefers-reduced-motion:reduce)');
+    let pinned = false, autoTimer, teaserTimer;
+    const clearAuto = () => { clearTimeout(autoTimer); clearTimeout(teaserTimer); teaser.hidden = true; };
+    const setOpen = open => { panel.hidden = !open; button.setAttribute('aria-expanded',String(open)); };
+    const close = () => { clearAuto(); pinned = false; button.focus({preventScroll:true}); setOpen(false); };
+    host.addEventListener('pointerenter', e => { if (hover.matches && e.pointerType !== 'touch') { clearAuto(); setOpen(true); } });
+    host.addEventListener('pointerleave', () => { if (!pinned && !host.contains(document.activeElement)) setOpen(false); });
+    button.addEventListener('click', () => { clearAuto(); pinned = !pinned; setOpen(pinned); });
+    host.addEventListener('focusin', () => { clearAuto(); setOpen(true); });
+    host.addEventListener('focusout', e => { if (!host.contains(e.relatedTarget) && !pinned) setOpen(false); });
+    host.querySelector('.updates-close').addEventListener('click',close);
+    host.addEventListener('keydown',e => { if (e.key === 'Escape') { close(); e.stopPropagation(); } });
+    const outside = e => { if (!host.contains(e.target)) { clearAuto(); pinned = false; setOpen(false); } };
+    document.addEventListener('pointerdown',outside);
+    let firstVisit = true;
+    try { firstVisit = !sessionStorage.getItem('xiaotong-updates-intro'); sessionStorage.setItem('xiaotong-updates-intro','seen'); } catch (_) {}
+    if (firstVisit && !window.frameElement) {
+      setOpen(true);
+      // Stop timed dismissal as soon as the visitor interacts with the module.
+      if (!motion.matches) autoTimer = setTimeout(() => {
+        setOpen(false); teaser.hidden = false;
+        teaserTimer = setTimeout(() => { teaser.hidden = true; },3000);
+      },6000);
+    }
+    updatesCleanup = () => { clearAuto(); document.removeEventListener('pointerdown',outside); host.remove(); };
+  }
+
   function render() {
     clearInterval(timer);
     renderChrome();
     const renderers = {home:renderHome, publications:renderPublications, communications:renderCommunications, supervision:renderSupervision, teaching:renderTeaching};
     (renderers[page] || renderHome)();
     restartCarousel();
+    renderLatestUpdates();
   }
   document.addEventListener('visibilitychange', restartCarousel);
   // The local editor can preview an unsaved document inside its own same-origin iframe.

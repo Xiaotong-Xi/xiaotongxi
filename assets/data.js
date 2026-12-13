@@ -1,4 +1,4 @@
-// 网站内容：由本地编辑页导出。
+// 网站内容：通过 editor.html 编辑后导出替换。
 window.SITE_DATA = {
   "version": 1,
   "settings": {
@@ -886,6 +886,15 @@ window.SITE_DATA = {
     {
       "label": "ORCID",
       "url": "https://orcid.org/0000-0002-9306-2942"
+    }
+  ],
+  "updates": [
+    {
+      "id": "news-20261213",
+      "date": "2026-12-13",
+      "text": "Our article “Seeing perception, touching production: Assessing the effects of audio-visual and audio-tactile training on Mandarin learners’ acquisition of Italian stops” is available in System.",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0346251X26002290",
+      "linkLabel": "Read article"
     }
   ]
 };

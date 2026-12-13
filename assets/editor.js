@@ -17,6 +17,7 @@
   // [field, label, input type, help] — add a field here to extend the editor.
   const schema = {
     settings: {label:'网站设置',single:true,fields:[['name','英文姓名'],['chineseName','中文姓名'],['lastUpdated','页面显示的更新日期','text','保留原网站的日期；确认后可修改为真实更新日期。'],['defaultLanguage','默认语言','select'],['accentColor','强调色','color'],['slideshowSeconds','照片切换间隔（秒）','number'],['cv','简历 PDF 路径','text','例如 files/CV-XiaotongXi.pdf。替换同名 PDF 后，无需修改链接。'],['email','联系邮箱']]},
+    updates: {label:'最新消息',fields:[['date','消息发布日','text','格式 YYYY-MM-DD，例如 2026-12-13。表示消息发布日期，不是论文的出版日期；按日期倒序显示最新三条。'],['text','消息正文（英文）','textarea'],['url','链接（可选）','text','填写 https:// 开头的网址；留空则不显示链接。'],['linkLabel','链接文字（可选）','text','例如 Read article；留空默认 Read more。']]},
     profile: {label:'简介与教学理念',single:true,fields:[['biography','英文简介','paragraphs','不同段落之间空一行。'],['biographyZh','中文简介','paragraphs'],['teachingStatement','英文教学理念','textarea'],['teachingStatementZh','中文教学理念','textarea']]},
     education: {label:'教育经历',fields:[['years','年份'],['degree','英文学位'],['institution','英文学校名称'],['degreeZh','中文学位'],['institutionZh','中文学校名称']]},
     photos: {label:'照片轮播',fields:[['image','照片路径或内嵌图片','image','可填 assets/images/文件名.webp，或直接选择下面的图片文件。'],['caption','照片说明','textarea'],['alt','无障碍图片说明'],['position','照片取景位置','text','例如 50% 50% 为居中；30% 0% 为偏左、顶部。完整照片可在网站点击查看。']]},
@@ -27,12 +28,13 @@
     links: {label:'学术主页链接',fields:[['label','链接名称'],['url','完整链接','text','Google Scholar 等链接请使用你确认过的个人主页地址。']]}
   };
   let content = clone(window.SITE_DATA), section = 'settings', index = 0;
+  content.updates ||= [];
   let dirty = false, history = [], previewTimer, draftTimer, deleteArmed = false;
   let draft = null;
   try { draft = JSON.parse(localStorage.getItem(draftKey)); } catch (_) {}
   const current = () => schema[section].single ? content[section] : content[section][index];
   const rows = () => schema[section].single ? [content[section]] : content[section];
-  const label = record => record.title || record.student || record.caption || record.degree || record.label || schema[section].label;
+  const label = record => record.text || record.title || record.student || record.caption || record.degree || record.label || schema[section].label;
   const status = text => { $('#save-status').textContent = text; };
 
   function remember() {
@@ -112,11 +114,13 @@
   }
   function validate(candidate) {
     if (!candidate || typeof candidate !== 'object' || !candidate.settings || !candidate.profile) throw new Error('文件缺少网站设置或简介。');
+    candidate.updates ??= [];
     for (const key of Object.keys(schema)) {
       if (schema[key].single) { if (!candidate[key] || typeof candidate[key] !== 'object' || Array.isArray(candidate[key])) throw new Error('无效内容：' + key); }
       else if (!Array.isArray(candidate[key]) || candidate[key].some(x => !x || typeof x !== 'object' || Array.isArray(x))) throw new Error('无效条目列表：' + key);
     }
     if (!Array.isArray(candidate.profile.biography)) throw new Error('简介需要使用段落数组。');
+    if (candidate.updates.some(r => r.date && !/^\d{4}-\d{2}-\d{2}$/.test(r.date))) throw new Error('消息日期请使用 YYYY-MM-DD 格式。');
     if (!candidate.settings.name) throw new Error('姓名不能为空。');
     for (const key of Object.keys(schema)) for (const row of schema[key].single ? [candidate[key]] : candidate[key]) {
       for (const [field,,type] of schema[key].fields) {
@@ -158,6 +162,7 @@
   $('#add').addEventListener('click',() => {
     remember(); const record = {id:section + '-' + Date.now()};
     for (const [key,,type] of schema[section].fields) record[key] = type === 'select' ? choices[key][0][0] : '';
+    if (section === 'updates') { const now = new Date(); record.date = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'); record.linkLabel = 'Read more'; }
     if (section === 'photos') { record.position = '50% 50%'; record.caption = '新照片'; }
     content[section].unshift(record); index = 0; $('#record-search').value = ''; changed(); renderList(); renderForm();
   });
