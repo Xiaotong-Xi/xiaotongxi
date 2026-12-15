@@ -1,4 +1,4 @@
-// 网站内容：通过 editor.html 编辑后导出替换。
+// 网站内容：由本地编辑页导出。
 window.SITE_DATA = {
   "version": 1,
   "settings": {
@@ -7,7 +7,7 @@ window.SITE_DATA = {
     "lastUpdated": "December 13, 2026",
     "defaultLanguage": "en",
     "accentColor": "#4388ad",
-    "slideshowSeconds": 5,
+    "slideshowSeconds": 3,
     "cv": "files/CV-XiaotongXi.pdf",
     "email": "xiaotong.xi@sdufe.edu.cn"
   },
@@ -351,6 +351,15 @@ window.SITE_DATA = {
     }
   ],
   "conferences": [
+    {
+      "id": "conferences-1797318908966",
+      "type": "oral",
+      "year": "2026",
+      "title": "Multimodal training of L2 stop voicing contrasts: Visual benefits for perception and tactile benefits for production",
+      "citation": "Feng, Q., Li, P.,  & Xi, X.* (2026, December). Multimodal training of L2 stop voicing contrasts: Visual benefits for perception and tactile benefits for production. 山东省国外语言学学会应用语言学专业委员会2026年年会. China (Jinan): December 18-19.",
+      "event": "山东省国外语言学学会应用语言学专业委员会2026年年会",
+      "url": "https://mp.weixin.qq.com/s/iWdMQXCgoKn3RfDNh-WOww?scene=1&click_id=1124731419"
+    },
     {
       "id": "invited-01",
       "type": "invited",
@@ -892,7 +901,7 @@ window.SITE_DATA = {
     {
       "id": "news-20261213",
       "date": "2026-12-13",
-      "text": "Our article “Seeing perception, touching production: Assessing the effects of audio-visual and audio-tactile training on Mandarin learners’ acquisition of Italian stops” is available in System.",
+      "text": "Our article “Seeing perception, touching production: Assessing the effects of audio-visual and audio-tactile training on Mandarin learners’ acquisition of Italian stops” is now available in System.",
       "url": "https://www.sciencedirect.com/science/article/pii/S0346251X26002290",
       "linkLabel": "Read article"
     }
