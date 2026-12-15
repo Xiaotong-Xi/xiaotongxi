@@ -4,7 +4,7 @@ window.SITE_DATA = {
   "settings": {
     "name": "Xiaotong Xi",
     "chineseName": "郗晓彤",
-    "lastUpdated": "December 13, 2026",
+    "lastUpdated": "December 15, 2026",
     "defaultLanguage": "en",
     "accentColor": "#4388ad",
     "slideshowSeconds": 3,
@@ -117,7 +117,7 @@ window.SITE_DATA = {
       "citation": "Kfoury, M.J., Xi, X., Prieto, P., Charlier, B., Hoetjes, M., & van Maastricht, L. (Online first). Enhancing second language phoneme acquisition through performance-based gestural training. Second Language Research.",
       "summary": "Performing hand gestures that mimic lip spreading facilitates L2 vowel learning.",
       "cover": "assets/images/slr.webp",
-      "url": ""
+      "url": "https://journals.sagepub.com/doi/10.1177/02676583261503400"
     },
     {
       "id": "journal-02",
@@ -898,6 +898,13 @@ window.SITE_DATA = {
     }
   ],
   "updates": [
+    {
+      "id": "updates-1797332505777",
+      "date": "2026-12-15",
+      "text": "Our article “Enhancing second language phoneme acquisition through performance-based gestural training” is now available in Second Language Research.",
+      "url": "https://journals.sagepub.com/doi/10.1177/02676583261503400",
+      "linkLabel": "Read article"
+    },
     {
       "id": "news-20261213",
       "date": "2026-12-13",
